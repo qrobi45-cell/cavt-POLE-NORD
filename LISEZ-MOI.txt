@@ -1,0 +1,23 @@
+APPLICATION CAVT — VERSION CORRIGÉE (BÊTA DE VALIDATION)
+
+CONTENU
+- index.html : formulaire et génération PDF directe
+- template-page-1.jpg à template-page-5.jpg : fonds de pages issus du modèle fourni
+- sw.js / manifest.webmanifest / icon.svg : installation PWA et cache hors connexion
+
+GÉNÉRATION DU PDF
+Le bouton « Télécharger le PDF directement » fabrique le PDF sans ouvrir de nouvel onglet automatiquement (ce comportement provoquait un onglet blanc dans Firefox lorsque index.html était ouvert depuis un dossier). Le téléchargement automatique est tenté ; un lien « Télécharger le PDF : … » reste ensuite visible sous les boutons pour permettre un téléchargement manuel si Firefox bloque le premier essai.
+Le PDF est composé de pages image haute résolution afin de préserver au mieux la présentation du modèle CAVT. En conséquence, le texte du fond n’est pas sélectionnable/recherchable comme dans un PDF bureautique natif.
+Après téléchargement, ouvrez le fichier dans Adobe Acrobat Reader, Aperçu (macOS), ou le lecteur PDF installé sur l’appareil. Une application web ne peut pas forcer l’ouverture d’Adobe sur tous les appareils : le système et le navigateur gardent le contrôle de cette association.
+
+INSTALLATION / UTILISATION
+1. Conserver tous les fichiers dans le même dossier.
+2. Pour une installation PWA/hors connexion, héberger le dossier sur un site HTTPS puis ouvrir index.html dans le navigateur et utiliser « Installer / Ajouter à l’écran d’accueil » si proposé.
+3. Remplir le constat, ajouter les photos/légendes et les signatures, puis cliquer sur « Télécharger le PDF directement ».
+4. Vérifier le PDF final avant transmission officielle.
+
+LIMITES DE VALIDATION
+- Le code JavaScript a été contrôlé syntaxiquement après correction du parcours de téléchargement.
+- L’environnement de test automatisé a bloqué le lancement du navigateur ; l’export n’a donc pas pu être validé en exécution de bout en bout dans cette session.
+- Les positions des champs sont reprises de la maquette existante et doivent être validées visuellement sur les appareils réels avant mise en production.
+- Les signatures manuscrites insérées dans le PDF sont des images ; elles ne constituent pas une signature électronique qualifiée/certifiée.
